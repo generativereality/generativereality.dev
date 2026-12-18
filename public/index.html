@@ -58,6 +58,7 @@ footer{border-top:1px solid var(--line);padding:var(--s6) 0 var(--s8);color:var(
   .tool .line{font-size:var(--t-l)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.app{margin-top:18px}.app p{margin:0 0 6px}
 </style>
 </head>
 <body>
@@ -126,11 +127,27 @@ e1    a                  Learn more
   </div>
 </section>
 
-<section class="tool apps" id="apps">
-  <h2>for the apps</h2>
+<section class="tool" id="exercise-log">
+  <h2>also here: exercise-log</h2>
   <div>
-    <div class="line">Skills that hand the work to an app on your computer.</div>
-    <p>Each hands what you raise in Claude Code to its app: <a href="https://mytranscriber.app">My Transcriber</a>, <a href="https://rememberthis.ai">Remember This</a>, <a href="https://clerkai.eu">Clerk.AI</a>, <a href="https://mindmy.money">Mind My Money</a>, <a href="https://revenuemag.net">Revenue Magnet</a> and <a href="https://therevenueassistant.com">The Revenue Assistant</a>. The apps are installed separately.</p>
+    <div class="line">Tell Claude what you trained, in your own words.</div>
+    <p>It keeps the log, one plain file per day, and tells you how often you trained and what has moved. Never health advice.</p>
+    <div class="install">/plugin install exercise-log@generativereality</div>
+    <div class="links"><a href="https://github.com/generativereality/plugins/tree/main/plugins/exercise-log">GitHub</a></div>
+  </div>
+</section>
+
+<section class="tool apps" id="apps">
+  <h2>skills for the apps</h2>
+  <div>
+    <div class="line">Each hands what you raise in Claude Code to its app on your computer.</div>
+    <p>The apps are installed separately.</p>
+    <div class="app"><p><a href="https://mytranscriber.app"><strong>My Transcriber</strong></a>: Transcribes a file you hand over or your latest voice memo, and searches what was said in recordings already transcribed.</p><div class="install">/plugin install mytranscriber@generativereality</div></div>
+    <div class="app"><p><a href="https://revenuemag.net"><strong>Revenue Magnet</strong></a>: Hands the growth work you raise to the app, which maps everyone around your product from your own mail, calendar and analytics.</p><div class="install">/plugin install revenuemagnet@generativereality</div></div>
+    <div class="app"><p><a href="https://therevenueassistant.com"><strong>The Revenue Assistant</strong></a>: Hands the customer, deal and pipeline work you raise to the app, once you say OK.</p><div class="install">/plugin install revenueassistant@generativereality</div></div>
+    <div class="app"><p><a href="https://mindmy.money"><strong>Mind My Money</strong></a>: Ask where your money went, what a PayPal or Klarna line was, or which subscriptions and bills to deal with.</p><div class="install">/plugin install mindmymoney@generativereality</div></div>
+    <div class="app"><p><a href="https://clerkai.eu"><strong>Clerk.AI</strong></a>: Hands the accounting prep you raise (closing a month, finding receipts, what to send your accountant) to the app.</p><div class="install">/plugin install clerkai@generativereality</div></div>
+    <div class="app"><p><a href="https://rememberthis.ai"><strong>Remember This</strong></a>: Ask for a month of your life or a chapter of your life story, written from the photos, voice memos and notes on your Mac.</p><div class="install">/plugin install rememberthis@generativereality</div></div>
   </div>
 </section>
 </main>
