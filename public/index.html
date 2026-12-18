@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>generativereality: open-source tools for Claude Code</title>
+<meta name="description" content="Open-source command-line tools and Claude Code plugins from generativereality: browser-automation, cctabs, review-md and content-studio.">
+<link rel="canonical" href="https://generativereality.dev/">
+<style>
+  :root { color-scheme: light dark; --fg:#1a1a1a; --muted:#5c5c5c; --line:#e4e4e4; --bg:#fbfbfa; --link:#0b5cad; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#ececec; --muted:#a3a3a3; --line:#2e2e2e; --bg:#141414; --link:#7db4ff; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font: 17px/1.55 ui-sans-serif, -apple-system, "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 44rem; margin: 0 auto; padding: 4rem 1.25rem 3rem; }
+  h1 { font-size: 1.6rem; margin: 0 0 .4rem; letter-spacing: -.01em; }
+  .lede { color: var(--muted); margin: 0 0 2.5rem; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { padding: 1.1rem 0; border-top: 1px solid var(--line); }
+  li:last-child { border-bottom: 1px solid var(--line); }
+  h2 { font-size: 1.05rem; margin: 0 0 .25rem; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  p { margin: 0; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .links { margin-top: .35rem; font-size: .92rem; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .88em; }
+  footer { margin-top: 2.5rem; color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>generativereality</h1>
+  <p class="lede">Open-source tools for working with Claude Code. Each one is a command-line tool, a Claude Code plugin, or both.</p>
+  <ul>
+    <li>
+      <h2><a href="https://github.com/generativereality/browser-automation">browser-automation</a></h2>
+      <p>Let many Claude Code sessions use your own signed-in Chrome at once, each in its own tab, without stealing your screen. No daemon, no MCP server.</p>
+      <p class="links"><a href="https://github.com/generativereality/browser-automation">GitHub</a> · <a href="https://www.npmjs.com/package/@generativereality/browser-automation">npm</a></p>
+    </li>
+    <li>
+      <h2><a href="https://github.com/generativereality/cctabs">cctabs</a></h2>
+      <p>Claude Code with tabs. Manage parallel sessions from a single CLI, no tmux.</p>
+      <p class="links"><a href="https://github.com/generativereality/cctabs">GitHub</a> · <a href="https://cctabs.com">cctabs.com</a></p>
+    </li>
+    <li>
+      <h2><a href="https://github.com/generativereality/review-md">review-md</a></h2>
+      <p>Markdown to one self-contained styled HTML file, with diagrams, callouts, dark mode and a print stylesheet. CLI and Claude Code plugin.</p>
+      <p class="links"><a href="https://github.com/generativereality/review-md">GitHub</a></p>
+    </li>
+    <li>
+      <h2><a href="https://github.com/generativereality/content-studio">content-studio</a></h2>
+      <p>A Claude Code skill for making content well in any medium: the production process, plus craft and tool references for copy, video and audio.</p>
+      <p class="links"><a href="https://github.com/generativereality/content-studio">GitHub</a></p>
+    </li>
+  </ul>
+  <footer>
+    <p>Install any of them as a Claude Code plugin: <code>/plugin marketplace add generativereality/plugins</code></p>
+    <p style="margin-top:.6rem">By <a href="https://augmentedmind.io">Augmented Mind</a> · <a href="https://github.com/generativereality">github.com/generativereality</a></p>
+  </footer>
+</main>
+</body>
+</html>
