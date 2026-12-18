@@ -1,61 +1,141 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>generativereality: open-source tools for Claude Code</title>
-<meta name="description" content="Open-source command-line tools and Claude Code plugins from generativereality: browser-automation, cctabs, review-md and content-studio.">
+<title>generativereality: open-source tools for many Claude Code sessions</title>
+<meta name="description" content="cctabs, browser-automation, review-md and more: small MIT-licensed tools for running many Claude Code sessions at once. Each installs as a Claude Code plugin.">
 <link rel="canonical" href="https://generativereality.dev/">
+<meta name="theme-color" content="#0c0f13">
+<!-- Preview loads Geist from Google Fonts; the live site bundles the woff2 files locally. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root { color-scheme: light dark; --fg:#1a1a1a; --muted:#5c5c5c; --line:#e4e4e4; --bg:#fbfbfa; --link:#0b5cad; }
-  @media (prefers-color-scheme: dark) { :root { --fg:#ececec; --muted:#a3a3a3; --line:#2e2e2e; --bg:#141414; --link:#7db4ff; } }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--fg); font: 17px/1.55 ui-sans-serif, -apple-system, "Segoe UI", system-ui, sans-serif; }
-  main { max-width: 44rem; margin: 0 auto; padding: 4rem 1.25rem 3rem; }
-  h1 { font-size: 1.6rem; margin: 0 0 .4rem; letter-spacing: -.01em; }
-  .lede { color: var(--muted); margin: 0 0 2.5rem; }
-  ul { list-style: none; padding: 0; margin: 0; }
-  li { padding: 1.1rem 0; border-top: 1px solid var(--line); }
-  li:last-child { border-bottom: 1px solid var(--line); }
-  h2 { font-size: 1.05rem; margin: 0 0 .25rem; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
-  p { margin: 0; }
-  a { color: var(--link); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .links { margin-top: .35rem; font-size: .92rem; }
-  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .88em; }
-  footer { margin-top: 2.5rem; color: var(--muted); font-size: .9rem; }
+/* Tokens (DESIGN.md): type scale 1.25 from 18px body; spacing on 8px; one accent, terminal amber. */
+:root{
+  --ground:#0c0f13; --surface:#141920; --line:#242b34; --ink:#e9ecef; --muted:#9aa4ae; --accent:#eba63f; --accent-hover:#f4bd63;
+  --sans:"Geist",ui-sans-serif,system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --t-xs:14px; --t-s:16px; --t-m:18px; --t-l:22px; --t-xl:28px; --t-2xl:44px; --t-3xl:64px;
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s6:48px; --s8:64px; --s12:96px; --s16:128px;
+  --wrap:1080px;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ground);color:var(--ink);font:400 var(--t-m)/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--line);text-underline-offset:4px;transition:text-decoration-color .2s ease-out,color .2s ease-out}
+a:hover{text-decoration-color:var(--accent);color:var(--accent-hover)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--s4)}
+code,.mono{font-family:var(--mono)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:var(--s3) 0;font-size:var(--t-s)}
+nav .mark{font-family:var(--mono);font-weight:500;letter-spacing:-.01em}
+nav .mark b{color:var(--accent);font-weight:500}
+nav a{text-decoration:none;color:var(--muted)} nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:var(--s8);align-items:center;padding:var(--s12) 0 var(--s16)}
+h1{font-weight:600;font-size:var(--t-3xl);line-height:1.02;letter-spacing:-.035em}
+.lede{color:var(--muted);font-size:var(--t-l);line-height:1.45;margin-top:var(--s3);max-width:30ch}
+.cmd{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s6);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:var(--s2) var(--s3);font:400 var(--t-s)/1.4 var(--mono);width:max-content;max-width:100%;overflow-x:auto}
+.cmd::before{content:"❯";color:var(--accent)}
+.term{background:#07090c;border:1px solid var(--line);border-radius:8px;font:400 var(--t-xs)/1.7 var(--mono);color:#c8d0d8;overflow:hidden}
+.term .bar{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.term .bar i{width:10px;height:10px;border-radius:50%;background:#2a313a}
+.term pre{padding:var(--s3);white-space:pre-wrap;font:inherit}
+.term .p{color:var(--accent)} .term .c{color:#6f7a85}
+section.tool > *{min-width:0}
+.hero > *{min-width:0}
+section.tool{display:grid;grid-template-columns:260px 1fr;gap:var(--s6);padding:var(--s8) 0;border-top:1px solid var(--line)}
+.tool h2{font:500 var(--t-l)/1.3 var(--mono);color:var(--accent);letter-spacing:-.01em}
+.tool .line{font-weight:600;font-size:var(--t-xl);line-height:1.2;letter-spacing:-.02em;max-width:26ch}
+.tool p{color:var(--muted);margin-top:var(--s2);max-width:58ch}
+.tool .install{margin-top:var(--s3);font:400 var(--t-xs)/1.5 var(--mono);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px var(--s2);overflow-x:auto;white-space:nowrap;max-width:100%}
+.tool .links{margin-top:var(--s2);display:flex;gap:var(--s3);font-size:var(--t-s)}
+.apps p{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:var(--s6) 0 var(--s8);color:var(--muted);font-size:var(--t-s);display:flex;justify-content:space-between;gap:var(--s3);flex-wrap:wrap}
+@media (max-width:820px){
+  .wrap{padding:0 var(--s3)}
+  .hero{grid-template-columns:1fr;gap:var(--s6);padding:var(--s6) 0 var(--s8)}
+  h1{font-size:var(--t-2xl)}
+  .lede{font-size:var(--t-m)}
+  section.tool{grid-template-columns:1fr;gap:var(--s2);padding:var(--s6) 0}
+  .tool .line{font-size:var(--t-l)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+<div class="wrap">
+<nav><span class="mark">generative<b>reality</b></span><a href="https://github.com/generativereality">GitHub</a></nav>
+
+<header class="hero">
+  <div>
+    <h1>Tools for living in Claude Code with a lot of sessions open</h1>
+    <p class="lede">Small, open-source tools for when one session became ten. MIT licensed, each a Claude Code plugin.</p>
+    <div class="cmd">/plugin marketplace add generativereality/plugins</div>
+  </div>
+  <!-- Real output: browser-automation 0.9.0 on example.com, run 18 Dec 2026 -->
+  <div class="term" aria-label="browser-automation in a terminal">
+    <div class="bar"><i></i><i></i><i></i></div>
+<pre><span class="p">$</span> browser-automation goto -s work https://example.com
+✔ [work] opened tab + navigated → https://example.com
+<span class="p">$</span> browser-automation snapshot -s work
+# Example Domain
+# https://example.com/
+# 1 interactive elements
+e1    a                  Learn more
+<span class="p">$</span> browser-automation click -s work e1
+<span class="c"># every session its own tab, in your own Chrome</span></pre>
+  </div>
+</header>
+
 <main>
-  <h1>generativereality</h1>
-  <p class="lede">Open-source tools for working with Claude Code. Each one is a command-line tool, a Claude Code plugin, or both.</p>
-  <ul>
-    <li>
-      <h2><a href="https://github.com/generativereality/browser-automation">browser-automation</a></h2>
-      <p>Let many Claude Code sessions use your own signed-in Chrome at once, each in its own tab, without stealing your screen. No daemon, no MCP server.</p>
-      <p class="links"><a href="https://github.com/generativereality/browser-automation">GitHub</a> · <a href="https://www.npmjs.com/package/@generativereality/browser-automation">npm</a></p>
-    </li>
-    <li>
-      <h2><a href="https://github.com/generativereality/cctabs">cctabs</a></h2>
-      <p>Claude Code with tabs. Manage parallel sessions from a single CLI, no tmux.</p>
-      <p class="links"><a href="https://github.com/generativereality/cctabs">GitHub</a> · <a href="https://cctabs.com">cctabs.com</a></p>
-    </li>
-    <li>
-      <h2><a href="https://github.com/generativereality/review-md">review-md</a></h2>
-      <p>Markdown to one self-contained styled HTML file, with diagrams, callouts, dark mode and a print stylesheet. CLI and Claude Code plugin.</p>
-      <p class="links"><a href="https://github.com/generativereality/review-md">GitHub</a></p>
-    </li>
-    <li>
-      <h2><a href="https://github.com/generativereality/content-studio">content-studio</a></h2>
-      <p>A Claude Code skill for making content well in any medium: the production process, plus craft and tool references for copy, video and audio.</p>
-      <p class="links"><a href="https://github.com/generativereality/content-studio">GitHub</a></p>
-    </li>
-  </ul>
-  <footer>
-    <p>Install any of them as a Claude Code plugin: <code>/plugin marketplace add generativereality/plugins</code></p>
-    <p style="margin-top:.6rem">By <a href="https://augmentedmind.io">Augmented Mind</a> · <a href="https://github.com/generativereality">github.com/generativereality</a></p>
-  </footer>
+<section class="tool" id="cctabs">
+  <h2>cctabs</h2>
+  <div>
+    <div class="line">At ten sessions and more, let one session open a tab for each work stream.</div>
+    <p>cctabs makes Claude Code aware of the other tabs in your terminal, so it can message them and hand out work. One small native program; it answers in about 20&nbsp;ms.</p>
+    <div class="install">/plugin install cctabs@generativereality</div>
+    <div class="links"><a href="https://cctabs.com">cctabs.com</a><a href="https://github.com/generativereality/cctabs">GitHub</a></div>
+  </div>
+</section>
+
+<section class="tool" id="browser-automation">
+  <h2>browser-automation</h2>
+  <div>
+    <div class="line">Many sessions share your own signed-in Chrome, each in its own tab.</div>
+    <p>The smallest browser CLI for your agents: one 0.86&nbsp;MB file, no Node, and nothing pulls the window away from you.</p>
+    <div class="install">curl -fsSL https://raw.githubusercontent.com/generativereality/browser-automation/master/install.sh | bash</div>
+    <div class="links"><a href="https://github.com/generativereality/browser-automation">GitHub</a></div>
+  </div>
+</section>
+
+<section class="tool" id="review-md">
+  <h2>review-md</h2>
+  <div>
+    <div class="line">A line in a chat is enough for “merge”, and not for a decision you need context to make.</div>
+    <p>review-md turns the sessions’ markdown into one self-contained page you can read on any screen, or publish as a Claude Artifact to read on your phone.</p>
+    <div class="install">npm install -g @generativereality/review-md</div>
+    <div class="links"><a href="https://github.com/generativereality/review-md">GitHub</a></div>
+  </div>
+</section>
+
+<section class="tool" id="content-studio">
+  <h2>content-studio</h2>
+  <div>
+    <div class="line">Posts, pages and clips made the way a small studio makes them.</div>
+    <p>A skill that writes a brief, makes variations, shows you one best version to pick, then makes it well and learns from what you picked.</p>
+    <div class="install">/plugin install content-studio@generativereality</div>
+    <div class="links"><a href="https://github.com/generativereality/content-studio">GitHub</a></div>
+  </div>
+</section>
+
+<section class="tool apps" id="apps">
+  <h2>for the apps</h2>
+  <div>
+    <div class="line">Skills that hand the work to an app on your computer.</div>
+    <p>Each hands what you raise in Claude Code to its app: <a href="https://mytranscriber.app">My Transcriber</a>, <a href="https://rememberthis.ai">Remember This</a>, <a href="https://clerkai.eu">Clerk.AI</a>, <a href="https://mindmy.money">Mind My Money</a>, <a href="https://revenuemag.net">Revenue Magnet</a> and <a href="https://therevenueassistant.com">The Revenue Assistant</a>. The apps are installed separately.</p>
+  </div>
+</section>
 </main>
+
+<footer><span>Made by Fred, who teaches this way of working in <a href="https://agentherder.com/courses/agent-herding-101">Agent Herding 101</a>.</span><a href="https://github.com/generativereality">github.com/generativereality</a></footer>
+</div>
 </body>
 </html>
