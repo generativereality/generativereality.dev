@@ -105,7 +105,7 @@ footer{border-top:1px solid var(--line);padding:var(--s6) 0 var(--s8);color:var(
 <p>Each command is a new process that connects to one tab, does one thing and exits. You name a session (<code>-s work</code>), and its commands only touch that session’s tab, which opens in the background and is never brought to the front, so several Claude Code sessions can work at once without fighting over one tab or pulling the window away from you. Chrome keeps a persistent profile: you sign in to a site once, and the cookies and extensions (a password manager, say) are still there next time. Chrome listens on no debugging port. It talks over a pipe held by a small broker that only your user account can reach, because a debugging port has no authentication and any program on the computer could use it. If Chrome restarts, the next <code>goto</code> opens the tab again.</p>
 <pre>browser-automation goto -s work https://app.example.com
 browser-automation snapshot -s work      <span class="c"># interactive elements as refs: e1, e2, …</span>
-browser-automation fill -s work e1 "user@example.com"
+browser-automation fill -s work e1 "<!--email_off-->user@example.com<!--email_on-->"
 browser-automation click -s work e3
 browser-automation read -s work '.account-balance'</pre>
 </section>
