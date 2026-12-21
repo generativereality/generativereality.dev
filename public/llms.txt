@@ -1,0 +1,17 @@
+# generativereality
+
+> Small, open-source tools for living in Claude Code with a lot of sessions open. MIT licensed, each a Claude Code plugin.
+
+Add the marketplace in Claude Code: `/plugin marketplace add generativereality/plugins`
+
+## Tools
+
+- [browser-automation](https://generativereality.dev/browser-automation/): Many Claude Code sessions share your own signed-in Chrome, each in its own tab. The page compares it, measured, with agent-browser, Playwright CLI, Playwright MCP and Chrome DevTools MCP. [Code](https://github.com/generativereality/browser-automation)
+- [cctabs](https://cctabs.com): Makes Claude Code aware of the other tabs in your terminal, so it can message them and hand out work. [Code](https://github.com/generativereality/cctabs)
+- [review-md](https://github.com/generativereality/review-md): Turns the sessions' markdown into one self-contained page you can read on any screen.
+- [content-studio](https://github.com/generativereality/content-studio): A skill that writes a brief, makes variations, shows you one best version to pick, then makes it well.
+- [exercise-log](https://github.com/generativereality/plugins/tree/main/plugins/exercise-log): Tell Claude what you trained, in your own words, and it keeps the log.
+
+## Skills for apps
+
+- [All of them, with install commands](https://generativereality.dev/#apps)
