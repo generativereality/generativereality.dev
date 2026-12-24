@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playwright CLI vs agent-browser: which to pick, measured</title><meta name="description" content="agent-browser opens and reads a page in 43 ms, Playwright CLI in 1,099 ms. When the slower one is still the right pick, a dated table, and a third option."><link rel="canonical" href="https://generativereality.dev/playwright-cli-vs-agent-browser/"><meta name="theme-color" content="#0c0f13">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Playwright CLI vs agent-browser: which to pick, measured", "description": "agent-browser opens and reads a page in 43 ms, Playwright CLI in 1,099 ms. When the slower one is still the right pick, a dated table, and a third option.", "url": "https://generativereality.dev/playwright-cli-vs-agent-browser/", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "Augmented Mind", "url": "https://augmentedmind.io"}}</script><style>
+:root{
+  --ground:#0c0f13; --surface:#141920; --line:#242b34; --ink:#e9ecef; --muted:#9aa4ae; --accent:#eba63f; --accent-hover:#f4bd63;
+  --bar:#5f6b78; --node:#3a434e;
+  --sans:"Geist",ui-sans-serif,system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --t-xs:14px; --t-s:16px; --t-m:18px; --t-l:22px; --t-xl:28px; --t-2xl:40px; --t-3xl:56px;
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s6:48px; --s8:64px; --s12:96px;
+  --wrap:1080px; --ease-out:cubic-bezier(0.23,1,0.32,1);
+}
+*{box-sizing:border-box;margin:0;min-width:0}
+body{overflow-x:clip}
+.say code{white-space:normal;overflow-wrap:anywhere}
+body{background:var(--ground);color:var(--ink);font:400 var(--t-m)/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--line);text-underline-offset:4px;transition:text-decoration-color .2s var(--ease-out),color .2s var(--ease-out)}
+a:hover{text-decoration-color:var(--accent);color:var(--accent-hover)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--s4)}
+code{white-space:nowrap;font-family:var(--mono);font-size:.88em;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:var(--s3) 0;font-size:var(--t-s)}
+nav .mark{font-family:var(--mono);font-weight:500;text-decoration:none}
+nav .mark b{color:var(--accent);font-weight:500}
+nav a{text-decoration:none;color:var(--muted)} nav a:hover{color:var(--ink)}
+header{padding:var(--s8) 0 var(--s6)}
+h1{font-weight:600;font-size:var(--t-3xl);line-height:1.05;letter-spacing:-.035em;max-width:20ch;text-wrap:balance}
+.lede{color:var(--muted);margin-top:var(--s3);max-width:52ch;font-size:var(--t-l);line-height:1.45}
+section{border-top:1px solid var(--line);padding:var(--s8) 0}
+h2{font:500 var(--t-l)/1.3 var(--mono);color:var(--accent);letter-spacing:-.01em}
+h3{font:500 var(--t-s)/1.3 var(--mono);color:var(--ink)}
+.say{color:var(--muted);margin-top:var(--s1);max-width:60ch;font-size:var(--t-s)}
+.say b{color:var(--ink);font-weight:500}
+.small{font-size:var(--t-xs);color:var(--muted)}
+
+/* terminal */
+.term{position:relative;padding-right:72px!important;margin-top:var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:var(--s2) var(--s3);font:400 var(--t-xs)/1.8 var(--mono);color:#c8d0d8;overflow:hidden;white-space:pre;display:flex}
+.term .type{flex:1;min-width:0;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.term .p{color:var(--accent)} .term .c{color:#6f7a85}
+.term .caret{display:inline-block;width:.55em;height:1.1em;vertical-align:-2px;background:var(--accent);margin-left:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.copy{position:absolute;top:10px;right:10px;font:500 12px var(--mono);color:var(--muted);background:var(--ground);border:1px solid var(--line);border-radius:4px;padding:4px 8px;cursor:pointer;transition:color .15s var(--ease-out),border-color .15s var(--ease-out)}
+.copy:hover{color:var(--ink);border-color:var(--muted)} .copy:active{transform:scale(.97)}
+
+/* bar charts, laid out from the data object below */
+.chart{margin-top:var(--s3)}
+.row{display:grid;grid-template-columns:14.5rem 1fr 9.5rem;align-items:center;gap:var(--s2);padding:7px 0}
+.row .who{font-size:var(--t-s);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .who span{color:var(--muted);font:400 12px var(--mono);margin-left:6px}
+.row.us .who{color:var(--accent);font-weight:500}
+.track{min-width:0}
+.bar{display:flex;gap:2px;height:14px;transform-origin:left center;flex:none}
+.seg{height:100%;background:var(--bar);border-radius:0 4px 4px 0;min-width:3px}
+.seg.first:not(:last-child){border-radius:0}
+.seg.node{background:repeating-linear-gradient(135deg,var(--node) 0 3px,#2a3139 3px 6px);border-radius:0 4px 4px 0}
+.row.us .seg{background:var(--accent)}
+.val{font:500 var(--t-xs)/1.25 var(--mono);white-space:nowrap;color:var(--ink);text-align:right}
+.val i{display:block;font-style:normal;color:var(--muted);font-weight:400;font-size:12px}
+.js .chart:not(.in) .bar{transform:scaleX(0)}
+.js .chart:not(.in) .val{opacity:0}
+.chart.in .bar{transition:transform 700ms var(--ease-out)}
+.chart.in .val{transition:opacity 300ms var(--ease-out)}
+.key{margin-top:var(--s2);font-size:var(--t-xs);color:var(--muted);display:flex;gap:var(--s3);flex-wrap:wrap}
+.key .sw{display:inline-block;width:18px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
+
+/* race */
+.race .clock{font:500 var(--t-xl)/1 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums;min-width:6ch;text-align:right}
+.racehead{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s3)}
+.replay{font:500 var(--t-xs) var(--mono);color:var(--muted);background:none;border:1px solid var(--line);border-radius:4px;padding:6px 10px;cursor:pointer;margin-top:var(--s3);transition:color .15s var(--ease-out),border-color .15s var(--ease-out)}
+.replay:hover{color:var(--ink);border-color:var(--muted)} .replay:active{transform:scale(.97)}
+
+/* pick another */
+.picks{margin-top:var(--s3);display:grid;gap:0}
+.pick{display:grid;grid-template-columns:1fr 15rem;gap:var(--s3);padding:var(--s2) 0;border-bottom:1px solid var(--line);font-size:var(--t-s)}
+.pick:last-child{border-bottom:0}
+.pick .need{color:var(--muted)} .pick .tool{font-family:var(--mono);font-size:var(--t-xs);color:var(--ink);align-self:center}
+
+/* three facts */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4);margin-top:var(--s4)}
+.facts h3{color:var(--accent)} .facts p{color:var(--muted);font-size:var(--t-s);margin-top:var(--s1)}
+
+/* apps */
+.apps{display:grid;grid-template-columns:repeat(8,1fr);gap:var(--s2);margin-top:var(--s4)}
+.apps a{display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;font-size:var(--t-xs);color:var(--muted);text-align:center;line-height:1.3}
+.apps a:hover{color:var(--ink)}
+.apps img{width:52px;height:52px;border-radius:12px;transition:transform .2s var(--ease-out)}
+@media (hover:hover){.apps a:hover img{transform:translateY(-2px)}}
+
+/* every number */
+details{margin-top:var(--s3)}
+summary{cursor:pointer;font:500 var(--t-s) var(--mono);color:var(--ink);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";color:var(--accent)} details[open] summary::before{content:"− "}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;margin-top:var(--s3)}
+table{border-collapse:collapse;font-size:var(--t-xs);line-height:1.45;min-width:980px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+thead th{color:var(--muted);font-weight:500;background:var(--surface)}
+tbody th{font-weight:600;white-space:nowrap}
+tbody th span{display:block;color:var(--muted);font:400 12px var(--mono)}
+tr.us th,tr.us td{background:#16130c}
+td.num{font-family:var(--mono);white-space:nowrap}
+.method{margin-top:var(--s3);font-size:var(--t-xs);color:var(--muted);max-width:80ch}
+.method p+p{margin-top:var(--s1)}
+footer{border-top:1px solid var(--line);padding:var(--s6) 0 var(--s8);color:var(--muted);font-size:var(--t-s);display:flex;justify-content:space-between;gap:var(--s3);flex-wrap:wrap}
+
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:var(--s6);align-items:start;padding:var(--s8) 0 var(--s8)}
+.hero h1{font-size:48px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tabs{display:flex;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{flex:1 0 auto;white-space:nowrap;font:500 13px var(--mono);color:var(--muted);background:none;border:0;border-right:1px solid var(--line);padding:12px 10px;cursor:pointer;transition:color .15s var(--ease-out),background-color .15s var(--ease-out)}
+.tabs button:last-child{border-right:0}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ground);background:var(--accent)}
+.cardbody{padding:var(--s3)}
+.cardbody h3{font:600 var(--t-m)/1.3 var(--sans)}
+.cardbody .say{margin-top:4px;font-size:var(--t-xs)}
+.card .row{grid-template-columns:12.5rem 1fr 7rem}
+.card .row .who{font-size:var(--t-xs)}
+.cardfoot{border-top:1px solid var(--line);padding:12px var(--s3);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:var(--s2)}
+.usedby{display:flex;align-items:center;gap:var(--s4);border-top:1px solid var(--line);padding:var(--s4) 0}
+.usedby .lbl{font:500 12px var(--mono);color:var(--muted);letter-spacing:.08em;white-space:nowrap}
+.usedby .apps{margin-top:0;flex:1}
+.usedby .apps a{font-size:12px}
+.usedby .apps img{width:40px;height:40px;border-radius:9px}
+@media (max-width:980px){.hero{grid-template-columns:1fr}.hero h1{font-size:var(--t-2xl)}.usedby{flex-direction:column;align-items:flex-start}}
+
+
+@media (max-width:820px){
+  .wrap{padding:0 var(--s3)}
+  header{padding:var(--s6) 0 var(--s4)}
+  h1{font-size:var(--t-2xl)}
+  .lede{font-size:var(--t-m)}
+  section{padding:var(--s6) 0}
+  .row{grid-template-columns:1fr 7.5rem;gap:2px 12px;padding:6px 0}
+  .row .who{grid-column:1/-1}
+  .card .row{grid-template-columns:1fr 7.5rem}
+  .race .clock{font-size:var(--t-l);white-space:nowrap}
+  .pick{grid-template-columns:1fr;gap:4px}
+  .facts{grid-template-columns:1fr;gap:var(--s3)}
+  .apps{grid-template-columns:repeat(4,1fr);row-gap:var(--s3)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:0ms!important;animation:none!important}
+  .js .chart:not(.in) .bar{transform:none} .js .chart:not(.in) .val{opacity:1}
+}
+
+.hero h1{font-size:44px;max-width:16ch}
+.lede b{color:var(--ink);font-weight:500}
+.card h2{font:600 var(--t-m)/1.3 var(--sans);color:var(--ink)}.term .c{color:var(--muted)}
+.panel+.panel{border-top:1px solid var(--line);margin-top:var(--s3);padding-top:var(--s3)}
+.js .panel{display:none;border:0;margin:0;padding:0}.js .panel.on{display:block}
+.lane{display:grid;grid-template-columns:6.2rem 1fr 7.6rem;gap:10px;align-items:center;margin-top:10px;font:400 13px/1.35 var(--mono)}
+.lane span{border:1px solid var(--line);border-radius:6px;padding:10px;background:var(--ground)}
+.lane .res{border:0;background:none;padding:0;text-align:right}
+.lane .ok{color:var(--accent)}.lane .no{color:var(--ink)}.lane .bad{color:#f08a7a}
+.shared{grid-template-rows:auto auto}.shared .one{grid-row:1/3;grid-column:2;align-self:stretch;display:flex;align-items:center;border-color:var(--accent)}
+.cap{margin-top:var(--s2);font-size:var(--t-xs);color:var(--muted)}
+.route{display:grid;grid-template-columns:17rem 1fr;gap:var(--s4);padding:var(--s4) 0;border-bottom:1px solid var(--line)}
+.route:last-child{border-bottom:0}.route>div{min-width:0}
+.route h3{font:600 var(--t-m)/1.35 var(--sans)}.route p{font-size:var(--t-s);color:var(--muted)}.route p+p,.route .term+p{margin-top:var(--s1)}
+.route .term{margin:0 0 var(--s2)}.route p b,.body b{color:var(--ink);font-weight:500}
+.tag{display:inline-block;margin-top:8px;font:400 12px var(--mono);color:var(--muted)}
+.body p{font-size:var(--t-s);color:var(--muted);max-width:68ch;margin-top:var(--s2)}
+.body h3{margin-top:var(--s4)}
+.go{display:inline-block;margin-top:var(--s3);background:var(--accent);color:var(--ground);font:500 var(--t-s) var(--mono);padding:10px 16px;border-radius:6px;text-decoration:none}
+.go:hover{background:var(--accent-hover);color:var(--ground)}
+.err{color:#f08a7a}.nb{white-space:nowrap}
+.six .tabs button{padding-left:8px;padding-right:8px;font-size:12px}
+table.t{min-width:760px;width:100%}table.t td{color:var(--muted)}table.t td b{color:var(--ink);font-weight:500}
+.bars .row{grid-template-columns:11rem 1fr 6.5rem}.bars .row .who{font-size:var(--t-xs)}.bars .seg{border-radius:0 4px 4px 0;width:100%}
+.bars .row.dim{opacity:.75}
+.term .type{white-space:pre-wrap;overflow-wrap:anywhere}
+@media (max-width:980px){.hero h1{font-size:36px;max-width:none}}
+@media (max-width:700px){table.t{min-width:0}table.t thead{display:none}table.t tr{display:block;padding:12px;border-bottom:1px solid var(--line)}table.t th,table.t td{display:block;border:0;padding:2px 0;white-space:normal}table.t td::before{content:attr(data-l) ": ";color:var(--muted);font-size:12px}table.t th{padding-bottom:4px}}
+@media (max-width:820px){.route{grid-template-columns:1fr;gap:var(--s2)}.lane{grid-template-columns:5.4rem 1fr 5.8rem;font-size:12px;gap:8px}.lane span{padding:8px}.bars .row{grid-template-columns:1fr 6.5rem}}
+</style></head><body><div class="wrap">
+<nav><a class="mark" href="/">generative<b>reality</b></a><a href="/browser-automation/">browser-automation</a></nav>
+<div class="hero"><div><h1>Playwright CLI vs agent-browser</h1><p class="lede"><b>Pick agent-browser</b> if your agent works in Chrome and takes many small steps: it opens and reads a page in 43 ms, against 1,099. <b>Pick Playwright CLI</b> if you need WebKit, or your team already runs Playwright tests and reads its traces.</p></div><div class="card"><div class="tabs" role="tablist" aria-label="Benchmarks"><button role="tab" aria-selected="true">Open + read</button><button role="tab" aria-selected="false">Snapshot</button><button role="tab" aria-selected="false">Cold start</button><button role="tab" aria-selected="false">Size</button><button role="tab" aria-selected="false">Memory</button></div><div class="cardbody"><div class="panel" role="tabpanel"><h2>Open a page and read it</h2><p class="say">Lower is better. Browser already running.</p><div class="bars" style="margin-top:16px"><div class="row"><div class="who">agent-browser</div><div class="track"><div class="bar" style="width:3.91%"><span class="seg"></span></div></div><div class="val">43 ms</div></div><div class="row"><div class="who">Playwright CLI</div><div class="track"><div class="bar" style="width:100.00%"><span class="seg"></span></div></div><div class="val">1,099 ms</div></div><div class="row us"><div class="who">browser-automation</div><div class="track"><div class="bar" style="width:2.27%"><span class="seg"></span></div></div><div class="val">25 ms</div></div></div></div><div class="panel" role="tabpanel"><h2>One snapshot of an open page</h2><p class="say">What an agent does before most clicks.</p><div class="bars" style="margin-top:16px"><div class="row"><div class="who">agent-browser</div><div class="track"><div class="bar" style="width:1.05%"><span class="seg"></span></div></div><div class="val">8 ms</div></div><div class="row"><div class="who">Playwright CLI</div><div class="track"><div class="bar" style="width:100.00%"><span class="seg"></span></div></div><div class="val">760 ms</div></div><div class="row us"><div class="who">browser-automation</div><div class="track"><div class="bar" style="width:0.66%"><span class="seg"></span></div></div><div class="val">5 ms</div></div></div></div><div class="panel" role="tabpanel"><h2>From nothing to the first text</h2><p class="say">agent-browser is quickest here.</p><div class="bars" style="margin-top:16px"><div class="row"><div class="who">agent-browser</div><div class="track"><div class="bar" style="width:57.44%"><span class="seg"></span></div></div><div class="val">1,166 ms<i>1,550 headed</i></div></div><div class="row"><div class="who">Playwright CLI</div><div class="track"><div class="bar" style="width:100.00%"><span class="seg"></span></div></div><div class="val">2,030 ms<i>2,478 headed</i></div></div><div class="row us"><div class="who">browser-automation</div><div class="track"><div class="bar" style="width:87.14%"><span class="seg"></span></div></div><div class="val">1,769 ms<i>headed</i></div></div></div></div><div class="panel" role="tabpanel"><h2>On disk, without the browser</h2><p class="say">Playwright CLI also needs Node.js.</p><div class="bars" style="margin-top:16px"><div class="row"><div class="who">agent-browser</div><div class="track"><div class="bar" style="width:16.92%"><span class="seg"></span></div></div><div class="val">22.4 MB</div></div><div class="row"><div class="who">Playwright CLI</div><div class="track"><div class="bar" style="width:100.00%"><span class="seg"></span></div></div><div class="val">19.4 MB<i>+ 113 MB Node</i></div></div><div class="row us"><div class="who">browser-automation</div><div class="track"><div class="bar" style="width:0.65%"><span class="seg"></span></div></div><div class="val">0.86 MB</div></div></div></div><div class="panel" role="tabpanel"><h2>Left running between commands</h2><p class="say">The tool’s own process, without the browser.</p><div class="bars" style="margin-top:16px"><div class="row"><div class="who">agent-browser</div><div class="track"><div class="bar" style="width:12.19%"><span class="seg"></span></div></div><div class="val">13.9 MB</div></div><div class="row"><div class="who">Playwright CLI</div><div class="track"><div class="bar" style="width:100.00%"><span class="seg"></span></div></div><div class="val">114 MB</div></div><div class="row us"><div class="who">browser-automation</div><div class="track"><div class="bar" style="width:2.46%"><span class="seg"></span></div></div><div class="val">2.8 MB</div></div></div></div></div><div class="cardfoot"><span>Medians of 10 · GitHub macOS runner · 18 Dec 2026</span><a href="https://github.com/generativereality/browser-automation/actions/runs/50399398696">the run</a></div></div></div>
+<section id="why"><h2>Why the gap is that big</h2><div class="body"><p>Playwright CLI starts Node.js for every command. agent-browser is a native program that talks to a background process, so it skips that start-up. Opening and reading 50 pages takes about 2 seconds against 55.</p><p>A developer who timed both on a 4 GB Linux machine in August 2026 found a smaller gap in the same direction: around 0.1 seconds a step for agent-browser, 0.5 to over 1 for Playwright CLI. They also found <b>Playwright CLI lighter once the browser is counted</b>, by a hundred-odd MB with two sessions open. Our memory figures leave the browser out. <a href="https://akr.moe/blog/agent-browser-cli-bench/">https://akr.moe/blog/agent-browser-cli-bench/</a></p></div></section><section id="pick"><h2>Pick by the job</h2><div class="picks"><div class="pick"><div class="need">Many look, click, look-again steps in Chrome</div><div class="tool">agent-browser</div></div><div class="pick"><div class="need">Checking a page in desktop WebKit</div><div class="tool">Playwright CLI</div></div><div class="pick"><div class="need">Turning what the agent did into a Playwright test</div><div class="tool">Playwright CLI</div></div><div class="pick"><div class="need">Traces your team opens in Playwright’s trace viewer</div><div class="tool">Playwright CLI</div></div><div class="pick"><div class="need">No Node.js on the machine</div><div class="tool">agent-browser</div></div><div class="pick"><div class="need">One tool for shell agents and MCP clients</div><div class="tool">agent-browser</div></div><div class="pick"><div class="need">Several browsers open on a machine with little memory (the Linux test above)</div><div class="tool">Playwright CLI</div></div></div></section><section id="third"><h2>The third option, when sessions should share a login</h2><p class="say">With either tool, two named sessions are two browsers, and signing in to one leaves the other signed out. Both tools can also attach to a Chrome you have open, and then the sessions share its logins, but in our test Chrome came to the front and switched away from the tab we had open. We make <b>browser-automation</b> for that case: one Chrome you sign in to once, with a tab per session, and working in a tab doesn’t bring Chrome to the front (starting Chrome can). If an MCP server is fine for you, Playwright MCP’s extension with <code>--background</code> did the same in our test, in your own Chrome: <a href="/playwright-mcp-multiple-sessions/">how to set it up</a>.</p><div class="term"><span class="type"><span class="p">❯</span> curl -fsSL https://raw.githubusercontent.com/generativereality/browser-automation/master/install.sh | bash</span><button class="copy" data-copy="curl -fsSL https://raw.githubusercontent.com/generativereality/browser-automation/master/install.sh | bash">copy</button></div><p class="say">It is slower than agent-browser from a cold start, works only in Chrome, and always runs a real window.</p><a class="go" href="https://github.com/generativereality/browser-automation">browser-automation on GitHub</a></section><section id="table"><h2>Side by side</h2><div class="tablewrap"><table class="t"><thead><tr><th></th><th>agent-browser 0.45.1</th><th>Playwright CLI 0.1.27</th><th>browser-automation 0.9.1</th></tr></thead><tbody><tr><th>Made by</th><td data-l="agent-browser 0.45.1">Vercel Labs</td><td data-l="Playwright CLI 0.1.27">Microsoft</td><td data-l="browser-automation 0.9.1">Augmented Mind (us)</td></tr><tr><th>Install</th><td data-l="agent-browser 0.45.1">one native file, 22.4 MB</td><td data-l="Playwright CLI 0.1.27">npm packages, 19.4 MB, plus Node.js</td><td data-l="browser-automation 0.9.1">one native file, 0.86 MB</td></tr><tr><th>Browsers</th><td data-l="agent-browser 0.45.1">Chrome for Testing by default; Firefox, Lightpanda, iOS Safari</td><td data-l="Playwright CLI 0.1.27">Chromium, Firefox, WebKit</td><td data-l="browser-automation 0.9.1">Chrome</td></tr><tr><th>Snapshot goes to</th><td data-l="agent-browser 0.45.1">the terminal</td><td data-l="Playwright CLI 0.1.27">a YAML file the agent can open</td><td data-l="browser-automation 0.9.1">the terminal</td></tr><tr><th>Two named sessions</th><td data-l="agent-browser 0.45.1">two browsers, separate logins</td><td data-l="Playwright CLI 0.1.27">two browsers, separate logins</td><td data-l="browser-automation 0.9.1">two tabs in one Chrome, shared logins</td></tr><tr><th>Sessions sharing your open Chrome</th><td data-l="agent-browser 0.45.1">yes, <code>--auto-connect</code> or <code>--cdp</code></td><td data-l="Playwright CLI 0.1.27">yes, <code>attach --extension=chrome</code></td><td data-l="browser-automation 0.9.1">no: its own Chrome, which you sign in to once</td></tr><tr><th>Comes to the front</th><td data-l="agent-browser 0.45.1">no window by default; yes with <code>--headed</code> or attached</td><td data-l="Playwright CLI 0.1.27">no window by default; yes with <code>--headed</code> or attached</td><td data-l="browser-automation 0.9.1">no</td></tr><tr><th>Works as an MCP server</th><td data-l="agent-browser 0.45.1">yes, <code>agent-browser mcp</code></td><td data-l="Playwright CLI 0.1.27">separate package, Playwright MCP</td><td data-l="browser-automation 0.9.1">no</td></tr><tr><th>Open a page and read it</th><td data-l="agent-browser 0.45.1">43 ms</td><td data-l="Playwright CLI 0.1.27">1,099 ms</td><td data-l="browser-automation 0.9.1">25 ms</td></tr><tr><th>One snapshot</th><td data-l="agent-browser 0.45.1">8 ms</td><td data-l="Playwright CLI 0.1.27">760 ms</td><td data-l="browser-automation 0.9.1">5 ms</td></tr><tr><th>Cold start</th><td data-l="agent-browser 0.45.1">1,166 ms</td><td data-l="Playwright CLI 0.1.27">2,030 ms</td><td data-l="browser-automation 0.9.1">1,769 ms, with a visible window</td></tr></tbody></table></div><div class="method"><p>Speed, size and memory: medians of 10 runs on GitHub’s macOS runner, 18 December 2026, each tool with its own defaults (the first two headless, ours in a window). <a href="https://github.com/generativereality/browser-automation/actions/runs/50399398696">https://github.com/generativereality/browser-automation/actions/runs/50399398696</a> · to run it yourself: <a href="https://github.com/generativereality/browser-automation/tree/master/bench">https://github.com/generativereality/browser-automation/tree/master/bench</a></p><p>Sessions, logins and what comes to the front: <a href="/playwright-mcp-multiple-sessions/#test">our test of 21 December</a>; browser-automation was 0.9.3 there. Other features: <a href="https://agent-browser.dev">https://agent-browser.dev</a> and <a href="https://github.com/microsoft/playwright-cli">https://github.com/microsoft/playwright-cli</a>, read 21 December 2026.</p></div></section>
+<footer><span>By Augmented Mind, who make browser-automation. Checked 21 December 2026.</span><span><a href="/playwright-mcp-multiple-sessions/">Playwright MCP, several sessions</a> · <a href="/playwright-mcp-alternatives/">Playwright MCP alternatives</a> · <a href="/browser-automation/">All five tools, measured</a></span></footer>
+</div><script>document.documentElement.classList.add("js");
+document.querySelectorAll(".card").forEach(c=>{const t=[...c.querySelectorAll("[role=tab]")],p=[...c.querySelectorAll(".panel")];
+const show=i=>{t.forEach((x,j)=>{x.setAttribute("aria-selected",i===j);x.tabIndex=i===j?0:-1});p.forEach((x,j)=>x.classList.toggle("on",i===j))};
+t.forEach((x,i)=>{x.onclick=()=>show(i);x.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=(i+d+t.length)%t.length;show(n);t[n].focus()}}});if(t.length)show(0)});
+document.querySelectorAll(".copy").forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.dataset.copy).then(()=>{b.textContent="copied";setTimeout(()=>b.textContent="copy",1400)}).catch(()=>{}));</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4f91ad6bb75c48bb894018f472d7b5d2"}'></script></body></html>

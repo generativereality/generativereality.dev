@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playwright MCP alternatives, by your reason for leaving</title><meta name="description" content="Too many tokens, no logins, sessions that collide, or speed: each has a different answer, and for two of them it is a flag on Playwright MCP. Measured, December 2026."><link rel="canonical" href="https://generativereality.dev/playwright-mcp-alternatives/"><meta name="theme-color" content="#0c0f13">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Playwright MCP alternatives, by your reason for leaving", "description": "Too many tokens, no logins, sessions that collide, or speed: each has a different answer, and for two of them it is a flag on Playwright MCP. Measured, December 2026.", "url": "https://generativereality.dev/playwright-mcp-alternatives/", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "Augmented Mind", "url": "https://augmentedmind.io"}}</script><style>
+:root{
+  --ground:#0c0f13; --surface:#141920; --line:#242b34; --ink:#e9ecef; --muted:#9aa4ae; --accent:#eba63f; --accent-hover:#f4bd63;
+  --bar:#5f6b78; --node:#3a434e;
+  --sans:"Geist",ui-sans-serif,system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --t-xs:14px; --t-s:16px; --t-m:18px; --t-l:22px; --t-xl:28px; --t-2xl:40px; --t-3xl:56px;
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s6:48px; --s8:64px; --s12:96px;
+  --wrap:1080px; --ease-out:cubic-bezier(0.23,1,0.32,1);
+}
+*{box-sizing:border-box;margin:0;min-width:0}
+body{overflow-x:clip}
+.say code{white-space:normal;overflow-wrap:anywhere}
+body{background:var(--ground);color:var(--ink);font:400 var(--t-m)/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--line);text-underline-offset:4px;transition:text-decoration-color .2s var(--ease-out),color .2s var(--ease-out)}
+a:hover{text-decoration-color:var(--accent);color:var(--accent-hover)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--s4)}
+code{white-space:nowrap;font-family:var(--mono);font-size:.88em;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:var(--s3) 0;font-size:var(--t-s)}
+nav .mark{font-family:var(--mono);font-weight:500;text-decoration:none}
+nav .mark b{color:var(--accent);font-weight:500}
+nav a{text-decoration:none;color:var(--muted)} nav a:hover{color:var(--ink)}
+header{padding:var(--s8) 0 var(--s6)}
+h1{font-weight:600;font-size:var(--t-3xl);line-height:1.05;letter-spacing:-.035em;max-width:20ch;text-wrap:balance}
+.lede{color:var(--muted);margin-top:var(--s3);max-width:52ch;font-size:var(--t-l);line-height:1.45}
+section{border-top:1px solid var(--line);padding:var(--s8) 0}
+h2{font:500 var(--t-l)/1.3 var(--mono);color:var(--accent);letter-spacing:-.01em}
+h3{font:500 var(--t-s)/1.3 var(--mono);color:var(--ink)}
+.say{color:var(--muted);margin-top:var(--s1);max-width:60ch;font-size:var(--t-s)}
+.say b{color:var(--ink);font-weight:500}
+.small{font-size:var(--t-xs);color:var(--muted)}
+
+/* terminal */
+.term{position:relative;padding-right:72px!important;margin-top:var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:var(--s2) var(--s3);font:400 var(--t-xs)/1.8 var(--mono);color:#c8d0d8;overflow:hidden;white-space:pre;display:flex}
+.term .type{flex:1;min-width:0;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.term .p{color:var(--accent)} .term .c{color:#6f7a85}
+.term .caret{display:inline-block;width:.55em;height:1.1em;vertical-align:-2px;background:var(--accent);margin-left:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.copy{position:absolute;top:10px;right:10px;font:500 12px var(--mono);color:var(--muted);background:var(--ground);border:1px solid var(--line);border-radius:4px;padding:4px 8px;cursor:pointer;transition:color .15s var(--ease-out),border-color .15s var(--ease-out)}
+.copy:hover{color:var(--ink);border-color:var(--muted)} .copy:active{transform:scale(.97)}
+
+/* bar charts, laid out from the data object below */
+.chart{margin-top:var(--s3)}
+.row{display:grid;grid-template-columns:14.5rem 1fr 9.5rem;align-items:center;gap:var(--s2);padding:7px 0}
+.row .who{font-size:var(--t-s);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .who span{color:var(--muted);font:400 12px var(--mono);margin-left:6px}
+.row.us .who{color:var(--accent);font-weight:500}
+.track{min-width:0}
+.bar{display:flex;gap:2px;height:14px;transform-origin:left center;flex:none}
+.seg{height:100%;background:var(--bar);border-radius:0 4px 4px 0;min-width:3px}
+.seg.first:not(:last-child){border-radius:0}
+.seg.node{background:repeating-linear-gradient(135deg,var(--node) 0 3px,#2a3139 3px 6px);border-radius:0 4px 4px 0}
+.row.us .seg{background:var(--accent)}
+.val{font:500 var(--t-xs)/1.25 var(--mono);white-space:nowrap;color:var(--ink);text-align:right}
+.val i{display:block;font-style:normal;color:var(--muted);font-weight:400;font-size:12px}
+.js .chart:not(.in) .bar{transform:scaleX(0)}
+.js .chart:not(.in) .val{opacity:0}
+.chart.in .bar{transition:transform 700ms var(--ease-out)}
+.chart.in .val{transition:opacity 300ms var(--ease-out)}
+.key{margin-top:var(--s2);font-size:var(--t-xs);color:var(--muted);display:flex;gap:var(--s3);flex-wrap:wrap}
+.key .sw{display:inline-block;width:18px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
+
+/* race */
+.race .clock{font:500 var(--t-xl)/1 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums;min-width:6ch;text-align:right}
+.racehead{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s3)}
+.replay{font:500 var(--t-xs) var(--mono);color:var(--muted);background:none;border:1px solid var(--line);border-radius:4px;padding:6px 10px;cursor:pointer;margin-top:var(--s3);transition:color .15s var(--ease-out),border-color .15s var(--ease-out)}
+.replay:hover{color:var(--ink);border-color:var(--muted)} .replay:active{transform:scale(.97)}
+
+/* pick another */
+.picks{margin-top:var(--s3);display:grid;gap:0}
+.pick{display:grid;grid-template-columns:1fr 15rem;gap:var(--s3);padding:var(--s2) 0;border-bottom:1px solid var(--line);font-size:var(--t-s)}
+.pick:last-child{border-bottom:0}
+.pick .need{color:var(--muted)} .pick .tool{font-family:var(--mono);font-size:var(--t-xs);color:var(--ink);align-self:center}
+
+/* three facts */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4);margin-top:var(--s4)}
+.facts h3{color:var(--accent)} .facts p{color:var(--muted);font-size:var(--t-s);margin-top:var(--s1)}
+
+/* apps */
+.apps{display:grid;grid-template-columns:repeat(8,1fr);gap:var(--s2);margin-top:var(--s4)}
+.apps a{display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;font-size:var(--t-xs);color:var(--muted);text-align:center;line-height:1.3}
+.apps a:hover{color:var(--ink)}
+.apps img{width:52px;height:52px;border-radius:12px;transition:transform .2s var(--ease-out)}
+@media (hover:hover){.apps a:hover img{transform:translateY(-2px)}}
+
+/* every number */
+details{margin-top:var(--s3)}
+summary{cursor:pointer;font:500 var(--t-s) var(--mono);color:var(--ink);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";color:var(--accent)} details[open] summary::before{content:"− "}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;margin-top:var(--s3)}
+table{border-collapse:collapse;font-size:var(--t-xs);line-height:1.45;min-width:980px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+thead th{color:var(--muted);font-weight:500;background:var(--surface)}
+tbody th{font-weight:600;white-space:nowrap}
+tbody th span{display:block;color:var(--muted);font:400 12px var(--mono)}
+tr.us th,tr.us td{background:#16130c}
+td.num{font-family:var(--mono);white-space:nowrap}
+.method{margin-top:var(--s3);font-size:var(--t-xs);color:var(--muted);max-width:80ch}
+.method p+p{margin-top:var(--s1)}
+footer{border-top:1px solid var(--line);padding:var(--s6) 0 var(--s8);color:var(--muted);font-size:var(--t-s);display:flex;justify-content:space-between;gap:var(--s3);flex-wrap:wrap}
+
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:var(--s6);align-items:start;padding:var(--s8) 0 var(--s8)}
+.hero h1{font-size:48px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tabs{display:flex;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{flex:1 0 auto;white-space:nowrap;font:500 13px var(--mono);color:var(--muted);background:none;border:0;border-right:1px solid var(--line);padding:12px 10px;cursor:pointer;transition:color .15s var(--ease-out),background-color .15s var(--ease-out)}
+.tabs button:last-child{border-right:0}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ground);background:var(--accent)}
+.cardbody{padding:var(--s3)}
+.cardbody h3{font:600 var(--t-m)/1.3 var(--sans)}
+.cardbody .say{margin-top:4px;font-size:var(--t-xs)}
+.card .row{grid-template-columns:12.5rem 1fr 7rem}
+.card .row .who{font-size:var(--t-xs)}
+.cardfoot{border-top:1px solid var(--line);padding:12px var(--s3);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:var(--s2)}
+.usedby{display:flex;align-items:center;gap:var(--s4);border-top:1px solid var(--line);padding:var(--s4) 0}
+.usedby .lbl{font:500 12px var(--mono);color:var(--muted);letter-spacing:.08em;white-space:nowrap}
+.usedby .apps{margin-top:0;flex:1}
+.usedby .apps a{font-size:12px}
+.usedby .apps img{width:40px;height:40px;border-radius:9px}
+@media (max-width:980px){.hero{grid-template-columns:1fr}.hero h1{font-size:var(--t-2xl)}.usedby{flex-direction:column;align-items:flex-start}}
+
+
+@media (max-width:820px){
+  .wrap{padding:0 var(--s3)}
+  header{padding:var(--s6) 0 var(--s4)}
+  h1{font-size:var(--t-2xl)}
+  .lede{font-size:var(--t-m)}
+  section{padding:var(--s6) 0}
+  .row{grid-template-columns:1fr 7.5rem;gap:2px 12px;padding:6px 0}
+  .row .who{grid-column:1/-1}
+  .card .row{grid-template-columns:1fr 7.5rem}
+  .race .clock{font-size:var(--t-l);white-space:nowrap}
+  .pick{grid-template-columns:1fr;gap:4px}
+  .facts{grid-template-columns:1fr;gap:var(--s3)}
+  .apps{grid-template-columns:repeat(4,1fr);row-gap:var(--s3)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:0ms!important;animation:none!important}
+  .js .chart:not(.in) .bar{transform:none} .js .chart:not(.in) .val{opacity:1}
+}
+
+.hero h1{font-size:44px;max-width:16ch}
+.lede b{color:var(--ink);font-weight:500}
+.card h2{font:600 var(--t-m)/1.3 var(--sans);color:var(--ink)}.term .c{color:var(--muted)}
+.panel+.panel{border-top:1px solid var(--line);margin-top:var(--s3);padding-top:var(--s3)}
+.js .panel{display:none;border:0;margin:0;padding:0}.js .panel.on{display:block}
+.lane{display:grid;grid-template-columns:6.2rem 1fr 7.6rem;gap:10px;align-items:center;margin-top:10px;font:400 13px/1.35 var(--mono)}
+.lane span{border:1px solid var(--line);border-radius:6px;padding:10px;background:var(--ground)}
+.lane .res{border:0;background:none;padding:0;text-align:right}
+.lane .ok{color:var(--accent)}.lane .no{color:var(--ink)}.lane .bad{color:#f08a7a}
+.shared{grid-template-rows:auto auto}.shared .one{grid-row:1/3;grid-column:2;align-self:stretch;display:flex;align-items:center;border-color:var(--accent)}
+.cap{margin-top:var(--s2);font-size:var(--t-xs);color:var(--muted)}
+.route{display:grid;grid-template-columns:17rem 1fr;gap:var(--s4);padding:var(--s4) 0;border-bottom:1px solid var(--line)}
+.route:last-child{border-bottom:0}.route>div{min-width:0}
+.route h3{font:600 var(--t-m)/1.35 var(--sans)}.route p{font-size:var(--t-s);color:var(--muted)}.route p+p,.route .term+p{margin-top:var(--s1)}
+.route .term{margin:0 0 var(--s2)}.route p b,.body b{color:var(--ink);font-weight:500}
+.tag{display:inline-block;margin-top:8px;font:400 12px var(--mono);color:var(--muted)}
+.body p{font-size:var(--t-s);color:var(--muted);max-width:68ch;margin-top:var(--s2)}
+.body h3{margin-top:var(--s4)}
+.go{display:inline-block;margin-top:var(--s3);background:var(--accent);color:var(--ground);font:500 var(--t-s) var(--mono);padding:10px 16px;border-radius:6px;text-decoration:none}
+.go:hover{background:var(--accent-hover);color:var(--ground)}
+.err{color:#f08a7a}.nb{white-space:nowrap}
+.six .tabs button{padding-left:8px;padding-right:8px;font-size:12px}
+table.t{min-width:760px;width:100%}table.t td{color:var(--muted)}table.t td b{color:var(--ink);font-weight:500}
+.bars .row{grid-template-columns:11rem 1fr 6.5rem}.bars .row .who{font-size:var(--t-xs)}.bars .seg{border-radius:0 4px 4px 0;width:100%}
+.bars .row.dim{opacity:.75}
+.term .type{white-space:pre-wrap;overflow-wrap:anywhere}
+@media (max-width:980px){.hero h1{font-size:36px;max-width:none}}
+@media (max-width:700px){table.t{min-width:0}table.t thead{display:none}table.t tr{display:block;padding:12px;border-bottom:1px solid var(--line)}table.t th,table.t td{display:block;border:0;padding:2px 0;white-space:normal}table.t td::before{content:attr(data-l) ": ";color:var(--muted);font-size:12px}table.t th{padding-bottom:4px}}
+@media (max-width:820px){.route{grid-template-columns:1fr;gap:var(--s2)}.lane{grid-template-columns:5.4rem 1fr 5.8rem;font-size:12px;gap:8px}.lane span{padding:8px}.bars .row{grid-template-columns:1fr 6.5rem}}
+</style></head><body><div class="wrap">
+<nav><a class="mark" href="/">generative<b>reality</b></a><a href="/browser-automation/">browser-automation</a></nav>
+<div class="hero"><div><h1>Playwright MCP alternatives, by your reason for leaving</h1><p class="lede"><b>For tokens, switch to Playwright CLI.</b> For logins or colliding sessions, try a flag on the Playwright MCP you already have. For debugging, add Chrome DevTools MCP. For quick steps from a shell, use agent-browser.</p></div><div class="card"><div class="tabs" role="tablist" aria-label="Why are you leaving?"><button role="tab" aria-selected="true">Tokens</button><button role="tab" aria-selected="false">Logins</button><button role="tab" aria-selected="false">Sessions</button><button role="tab" aria-selected="false">Speed</button><button role="tab" aria-selected="false">Debugging</button></div><div class="cardbody"><div class="panel" role="tabpanel"><h2>It fills the context window</h2><p class="say"><b>Playwright CLI</b></p><p class="cap" style="margin-top:8px">Snapshots go to a file and the agent opens the ones it needs. Each command takes about a second.</p><div class="term"><span class="type"><span class="p">❯</span> npm install -g @playwright/cli</span><button class="copy" data-copy="npm install -g @playwright/cli">copy</button></div></div><div class="panel" role="tabpanel"><h2>It isn’t signed in to anything</h2><p class="say"><b>Stay, and turn on its extension</b></p><p class="cap" style="margin-top:8px">Playwright MCP can work in the Chrome you already use, and with <code>--background</code> it stayed behind the other windows in our test. It needs the Playwright Extension and its token: <a href="/playwright-mcp-multiple-sessions/">the steps</a>. Claude in Chrome works in your Chrome too, on a paid Anthropic plan.</p><div class="term"><span class="type"><span class="p">❯</span> claude mcp add playwright -- npx @playwright/mcp@latest <span class="nb">--extension</span> <span class="nb">--background</span></span><button class="copy" data-copy="claude mcp add playwright -- npx @playwright/mcp@latest --extension --background">copy</button></div></div><div class="panel" role="tabpanel"><h2>A second session gets an error</h2><p class="say"><b>Stay, and add one flag</b></p><p class="cap" style="margin-top:8px">If every session needs the same login, use the extension with <code>--background</code>, a saved login file, or browser-automation.</p><div class="term"><span class="type"><span class="p">❯</span> claude mcp add playwright -- npx @playwright/mcp@latest <span class="nb">--isolated</span></span><button class="copy" data-copy="claude mcp add playwright -- npx @playwright/mcp@latest --isolated">copy</button></div></div><div class="panel" role="tabpanel"><h2>It feels slow</h2><p class="say"><b>agent-browser, but check first</b></p><p class="cap" style="margin-top:8px">Playwright MCP opens and reads a page in 57 ms, agent-browser in 43. If your steps take seconds, a new browser tool won’t fix it.</p><div class="term"><span class="type"><span class="p">❯</span> brew install agent-browser
+<span class="p">❯</span> agent-browser install</span><button class="copy" data-copy="brew install agent-browser
+agent-browser install">copy</button></div></div><div class="panel" role="tabpanel"><h2>I need network and performance data</h2><p class="say"><b>Chrome DevTools MCP</b></p><p class="cap" style="margin-top:8px">Made by the Chrome DevTools team, with performance traces. Chrome only.</p><div class="term"><span class="type"><span class="p">❯</span> claude mcp add chrome-devtools -- npx chrome-devtools-mcp@latest</span><button class="copy" data-copy="claude mcp add chrome-devtools -- npx chrome-devtools-mcp@latest">copy</button></div></div></div><div class="cardfoot"><span>Checked 21 Dec 2026</span><a href="#table">the table</a></div></div></div>
+<section id="trade"><h2>What you trade for fewer tokens</h2><div class="body"><h3>Open a page and read it</h3><p class="say">Lower is better. Browser already running.</p><div class="bars" style="margin-top:16px"><div class="row"><div class="who">Playwright MCP</div><div class="track"><div class="bar" style="width:5.19%"><span class="seg"></span></div></div><div class="val">57 ms</div></div><div class="row"><div class="who">Playwright CLI</div><div class="track"><div class="bar" style="width:100.00%"><span class="seg"></span></div></div><div class="val">1,099 ms</div></div><div class="row"><div class="who">agent-browser</div><div class="track"><div class="bar" style="width:3.91%"><span class="seg"></span></div></div><div class="val">43 ms</div></div><div class="row us"><div class="who">browser-automation</div><div class="track"><div class="bar" style="width:2.27%"><span class="seg"></span></div></div><div class="val">25 ms</div></div></div><p>Playwright’s own docs rate the MCP server’s token cost “Higher — tool schemas + snapshots in context” and the CLI’s “Lower”. <a href="https://playwright.dev/mcp/introduction">https://playwright.dev/mcp/introduction</a> The figure usually passed around is 114,000 tokens against 27,000 for the same task, which Test-Lab.ai repeated in February 2026 without naming the source. <a href="https://www.test-lab.ai/blog/playwright-mcp-vs-cli-agentic-testing">https://www.test-lab.ai/blog/playwright-mcp-vs-cli-agentic-testing</a> We haven’t measured tokens.</p><p>We did measure time. Playwright CLI is about 19 times slower per page than the MCP server, because it starts Node.js for each command. agent-browser is a command-line tool without that cost, and Test-Lab.ai counts it among the low-token ones too. <a href="https://www.test-lab.ai/blog/agent-browser-vs-playwright-cli">https://www.test-lab.ai/blog/agent-browser-vs-playwright-cli</a></p></div></section><section id="stay"><h2>Stay with Playwright MCP if</h2><p class="say">To change its flags, run <code>claude mcp remove playwright</code> first, then add it again.</p><div class="picks"><div class="pick"><div class="need">Your client can’t run shell commands</div><div class="tool">an MCP server is the way in</div></div><div class="pick"><div class="need">You need Firefox or WebKit through MCP</div><div class="tool">it runs both</div></div><div class="pick"><div class="need">The agent explores one page for a long time</div><div class="tool">the page stays in its context</div></div><div class="pick"><div class="need">Your only problem is a second session</div><div class="tool"><a href="/playwright-mcp-multiple-sessions/">fix it with a flag</a></div></div></div></section><section id="ours"><h2>Many sessions, one sign-in</h2><p class="say">We make <b>browser-automation</b> for running several Claude Code sessions on sites that need a login. It keeps one Chrome that you sign in to once, and each session gets a background tab in it. Playwright MCP’s extension with <code>--background</code> does the same in the Chrome you already use, so try that first if you want to keep MCP. Ours works only in its own Chrome and needs a shell.</p><div class="term"><span class="type"><span class="p">❯</span> curl -fsSL https://raw.githubusercontent.com/generativereality/browser-automation/master/install.sh | bash</span><button class="copy" data-copy="curl -fsSL https://raw.githubusercontent.com/generativereality/browser-automation/master/install.sh | bash">copy</button></div><a class="go" href="https://github.com/generativereality/browser-automation">browser-automation on GitHub</a></section><section id="table"><h2>Six tools, side by side</h2><div class="tablewrap"><table class="t"><thead><tr><th>Tool</th><th>Kind</th><th>Best reason to switch</th><th>Several sessions</th><th>Open + read</th><th>Needs</th></tr></thead><tbody><tr><th>Playwright MCP</th><td data-l="Kind">MCP server</td><td data-l="Best reason to switch">(what you have)</td><td data-l="Several sessions">error by default; <code>--isolated</code>, a folder each, or the extension for shared logins</td><td data-l="Open + read">57 ms</td><td data-l="Needs">Node.js, an MCP client</td></tr><tr><th>Playwright CLI</th><td data-l="Kind">command line</td><td data-l="Best reason to switch">fewer tokens, same engine</td><td data-l="Several sessions">a browser per name, separate logins; shared if attached to your Chrome</td><td data-l="Open + read">1,099 ms</td><td data-l="Needs">Node.js, a shell</td></tr><tr><th>agent-browser</th><td data-l="Kind">command line</td><td data-l="Best reason to switch">quick steps, no Node.js</td><td data-l="Several sessions">a browser per name, separate logins; shared if attached to your Chrome</td><td data-l="Open + read">43 ms</td><td data-l="Needs">a shell</td></tr><tr><th>Chrome DevTools MCP</th><td data-l="Kind">MCP server</td><td data-l="Best reason to switch">network and performance debugging</td><td data-l="Several sessions">error by default; <code>--isolated</code></td><td data-l="Open + read">146 ms</td><td data-l="Needs">Node.js, an MCP client</td></tr><tr><th>Claude in Chrome</th><td data-l="Kind">extension</td><td data-l="Best reason to switch">your everyday Chrome, from Claude Code</td><td data-l="Several sessions">not tested</td><td data-l="Open + read">not in our benchmark</td><td data-l="Needs">a paid Anthropic plan</td></tr><tr class=us><th>browser-automation</th><td data-l="Kind">command line</td><td data-l="Best reason to switch">many sessions, one sign-in</td><td data-l="Several sessions">a tab per name, shared logins</td><td data-l="Open + read">25 ms</td><td data-l="Needs">Chrome, a shell</td></tr></tbody></table></div><div class="method"><p>Open + read: medians of 10 runs on GitHub’s macOS runner, 18 December 2026, browser already running, each tool with its own defaults. <a href="https://github.com/generativereality/browser-automation/actions/runs/50399398696">https://github.com/generativereality/browser-automation/actions/runs/50399398696</a> Sessions: <a href="/playwright-mcp-multiple-sessions/#test">our test of 21 December</a>. Claude in Chrome: <a href="https://code.claude.com/docs/en/chrome">https://code.claude.com/docs/en/chrome</a>, read 21 December 2026.</p></div></section>
+<footer><span>By Augmented Mind, who make browser-automation. Checked 21 December 2026.</span><span><a href="/playwright-mcp-multiple-sessions/">Playwright MCP, several sessions</a> · <a href="/playwright-cli-vs-agent-browser/">Playwright CLI vs agent-browser</a> · <a href="/browser-automation/">All five tools, measured</a></span></footer>
+</div><script>document.documentElement.classList.add("js");
+document.querySelectorAll(".card").forEach(c=>{const t=[...c.querySelectorAll("[role=tab]")],p=[...c.querySelectorAll(".panel")];
+const show=i=>{t.forEach((x,j)=>{x.setAttribute("aria-selected",i===j);x.tabIndex=i===j?0:-1});p.forEach((x,j)=>x.classList.toggle("on",i===j))};
+t.forEach((x,i)=>{x.onclick=()=>show(i);x.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=(i+d+t.length)%t.length;show(n);t[n].focus()}}});if(t.length)show(0)});
+document.querySelectorAll(".copy").forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.dataset.copy).then(()=>{b.textContent="copied";setTimeout(()=>b.textContent="copy",1400)}).catch(()=>{}));</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4f91ad6bb75c48bb894018f472d7b5d2"}'></script></body></html>

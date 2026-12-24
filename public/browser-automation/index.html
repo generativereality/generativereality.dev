@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>browser-automation: the smallest, fastest browser CLI for your AI agents</title>
-<meta name="description" content="Give Claude Code and other agents your own signed-in Chrome, from one 0.86 MB file with no Node. Measured against Playwright CLI, agent-browser and the MCP servers.">
+<meta name="description" content="Give Claude Code and other agents one signed-in Chrome to share, from one 0.86 MB file with no Node. Measured against Playwright CLI, agent-browser and the MCP servers.">
 <link rel="canonical" href="https://generativereality.dev/browser-automation/">
 <meta name="theme-color" content="#0c0f13">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -160,7 +160,7 @@ footer{border-top:1px solid var(--line);padding:var(--s6) 0 var(--s8);color:var(
 <div class="hero">
 <div>
 <h1>The smallest browser CLI for your agents, and the fastest at opening a page</h1>
-<p class="lede">Let many Claude Code sessions use your own signed-in Chrome at once, each in its own tab, without stealing your screen.</p>
+<p class="lede">Let many Claude Code sessions share one signed-in Chrome, each in its own tab, without stealing your screen.</p>
 <div class="term"><span class="p">❯ </span><span class="type" data-text="curl -fsSL https://raw.githubusercontent.com/generativereality/browser-automation/master/install.sh | bash">curl -fsSL https://raw.githubusercontent.com/generativereality/browser-automation/master/install.sh | bash</span><button class="copy" data-copy="curl -fsSL https://raw.githubusercontent.com/generativereality/browser-automation/master/install.sh | bash">copy</button></div>
 <p class="say">macOS and Linux. Windows: the zip on the latest release, <a href="https://github.com/generativereality/browser-automation/releases/latest">https://github.com/generativereality/browser-automation/releases/latest</a>. For Claude Code, add the skill: <code>/plugin install browser-automation@generativereality</code></p>
 </div>
@@ -176,11 +176,11 @@ footer{border-top:1px solid var(--line);padding:var(--s6) 0 var(--s8);color:var(
 <section id="how">
 <h2>How it works</h2>
 <div class="facts">
-<div><h3>A process per command</h3><p>It connects to one tab, does one thing and exits. Nothing long-lived to crash.</p></div>
-<div><h3>A background tab per session</h3><p><code>-s work</code> only touches its own tab, which never comes to the front.</p></div>
-<div><h3>Your profile, no open port</h3><p>Logins and extensions stay. Chrome talks over a pipe only your user can reach.</p></div>
+<div><h3>A process per command</h3><p>It connects to one tab, does one thing and exits. Between commands only Chrome and a 2.8 MB helper keep running.</p></div>
+<div><h3>A background tab per session</h3><p><code>-s work</code> only touches its own tab, and works there in the background.</p></div>
+<div><h3>One sign-in, no open port</h3><p>It runs its own Chrome, apart from your everyday one. Sign in there once, and logins and extensions stay. Chrome talks over a pipe only your user can reach.</p></div>
 </div>
-<div class="term"><span class="p">❯</span> browser-automation goto -s work https://app.example.com
+<div class="term" style="display:block;overflow-x:auto"><span class="p">❯</span> browser-automation goto -s work https://app.example.com
 <span class="p">❯</span> browser-automation snapshot -s work      <span class="c"># interactive elements as refs: e1, e2, …</span>
 <span class="p">❯</span> browser-automation fill -s work e1 "<!--email_off-->user@example.com<!--email_on-->"
 <span class="p">❯</span> browser-automation click -s work e3
@@ -202,7 +202,7 @@ footer{border-top:1px solid var(--line);padding:var(--s6) 0 var(--s8);color:var(
 <details><summary>The full table and how it was measured</summary><div class="tablewrap"><table>
 <thead><tr><th></th><th>What you install</th><th>Size</th><th>Needs</th><th>Browser by default</th><th>Several sessions at once</th><th>Memory left running</th><th>Open a page and read it</th><th>One snapshot</th><th>Cold start to first text</th></tr></thead>
 <tbody>
-<tr class="us"><th>browser-automation<span>0.9.1</span></th><td>one native file</td><td class="num">0.86 MB</td><td>Chrome</td><td>your Chrome, with your logins</td><td>one Chrome, a background tab per session</td><td class="num">2.8 MB</td><td class="num">25 ms</td><td class="num">5 ms</td><td class="num">1,769 ms (headed)</td></tr>
+<tr class="us"><th>browser-automation<span>0.9.1</span></th><td>one native file</td><td class="num">0.86 MB</td><td>Chrome</td><td>its own Chrome, which you sign in to once</td><td>one Chrome, a background tab per session</td><td class="num">2.8 MB</td><td class="num">25 ms</td><td class="num">5 ms</td><td class="num">1,769 ms (headed)</td></tr>
 <tr><th>agent-browser<span>0.45.1</span></th><td>one native file (Rust)</td><td class="num">22.4 MB</td><td>Chrome for Testing (it downloads it)</td><td>Chrome for Testing, headless</td><td>a daemon and a browser per session</td><td class="num">13.9 MB</td><td class="num">43 ms (45 headed)</td><td class="num">8 ms</td><td class="num">1,166 ms (1,550 headed)</td></tr>
 <tr><th>Playwright CLI<span>0.1.27</span></th><td>npm packages</td><td class="num">19.4 MB<br>plus Node, 113 MB</td><td>Node.js 20+</td><td>its own, headless, profile in memory</td><td>a browser per named session</td><td class="num">114 MB</td><td class="num">1,099 ms (1,082 headed)</td><td class="num">760 ms</td><td class="num">2,030 ms (2,478 headed)</td></tr>
 <tr><th>Chrome DevTools MCP<span>1.17.0</span></th><td>npm MCP server</td><td class="num">9.9 MB<br>plus Node, 113 MB</td><td>Node.js, an MCP client</td><td>Chrome, started by the server</td><td>see its configuration guide</td><td class="num">44 MB</td><td class="num">146 ms (162 headless)</td><td class="num">3 ms</td><td class="num">1,352 ms (1,475 headless)</td></tr>
@@ -210,8 +210,17 @@ footer{border-top:1px solid var(--line);padding:var(--s6) 0 var(--s8);color:var(
 </tbody></table></div>
 <div class="method">
 <p>Medians of 10 runs on GitHub’s macOS runner (Apple M1, 3 cores), 18 December 2026, all five tools in one run, on the same local page, each in a fresh profile with its own defaults; the other mode is in brackets. The MCP servers were driven by the official MCP client over stdio; their read is their snapshot tool. Memory is the CLI or server process, without the browser. Run: <a href="https://github.com/generativereality/browser-automation/actions/runs/50399398696">https://github.com/generativereality/browser-automation/actions/runs/50399398696</a> · script, to run on your own machine: <a href="https://github.com/generativereality/browser-automation/tree/master/bench">https://github.com/generativereality/browser-automation/tree/master/bench</a></p>
-<p>All four of the others can also use a Chrome you are signed in to (by extension, <code>--cdp</code> or remote debugging). In browser-automation that is the default.</p>
+<p>All four of the others can also use a Chrome you are signed in to (by extension, <code>--cdp</code> or remote debugging). browser-automation runs its own Chrome instead: you sign in there once, and every session shares it.</p>
 </div></details>
+</section>
+
+<section id="compare">
+<h2>One comparison at a time</h2>
+<div class="picks">
+<div class="pick"><div class="need">Several sessions at once, and which setups keep your logins</div><div class="tool"><a href="/playwright-mcp-multiple-sessions/">Playwright MCP with multiple sessions</a></div></div>
+<div class="pick"><div class="need">Choosing a command-line browser</div><div class="tool"><a href="/playwright-cli-vs-agent-browser/">Playwright CLI vs agent-browser</a></div></div>
+<div class="pick"><div class="need">Leaving Playwright MCP, or not</div><div class="tool"><a href="/playwright-mcp-alternatives/">Playwright MCP alternatives</a></div></div>
+</div>
 </section>
 <footer><span>By Augmented Mind. Part of the <a href="/">generativereality</a> tools. MIT.</span><a href="https://github.com/generativereality/browser-automation">github.com/generativereality/browser-automation</a></footer>
 </div>
